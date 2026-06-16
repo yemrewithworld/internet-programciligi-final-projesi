@@ -1,0 +1,219 @@
+/* Atmaca Rent a Car - Premium Bootstrap 4 Teması */
+:root {
+    --bg-dark: #09090b;
+    /* Fotoğraftaki derin siyah arka plan */
+    --bg-card: #16161a;
+    /* Kartlar ve Navbar için bir tık açık siyah */
+    --brand-red: #d32f2f;
+    /* Fotoğraftaki asil kırmızı vurgusu */
+    --brand-gold: #ffcf40;
+    /* Detaylar için Altın Sarısı */
+    --text-light: #f1f1f1;
+    /* Fotoğraftaki temiz beyaz metinler */
+    --text-muted: #959595;
+    /* Hafifletilmiş gri metinler */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* Altın Çizgi Detayı (İstediğin ince dokunuş) */
+.gold-divider {
+    height: 1px;
+    width: 100px;
+    background: linear-gradient(90deg, transparent, var(--brand-gold), transparent);
+}
+
+/* Navbar Ayarları */
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.navbar-dark .navbar-nav .active>.nav-link {
+    color: var(--brand-red);
+    font-weight: 600;
+}
+
+/* Giriş (Hero) Alanı */
+/* Gelişmiş Video Arka Planlı Giriş Alanı */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    /* Ekranın %75'ini kaplayacak şekilde ayarladık, istersen 80vh yapabilirsin */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Videonun dışarı taşmasını engeller */
+}
+
+/* Arka Plandaki Video Motoru */
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    /* Videoyu kırpmadan alana tam yayar */
+    z-index: 1;
+    /* En altta kalmasını sağlar */
+}
+
+/* Videonun Üstüne Siyah/Karanlık Katman (Yazıların net okunması için) */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(15, 15, 18, 0.4), rgba(15, 15, 18, 0.95));
+    z-index: 2;
+    /* Videonun üstünde, yazıların altında kalır */
+}
+
+/* Videonun Önündeki Yazı ve Buton Alanı */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    /* En üstte durur, butonları tıklanabilir yapar */
+    text-align: center;
+    width: 100%;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+}
+
+/* Özel Buton Efekti (Hover'da Altın Çerçeve) */
+.btn-custom-premium {
+    background-color: var(--brand-red);
+    color: #fff !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 2px solid transparent;
+    transition: all 0.4s ease;
+    border-radius: 4px;
+}
+
+.btn-custom-premium:hover {
+    background-color: transparent;
+    color: var(--brand-gold) !important;
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 15px rgba(255, 207, 64, 0.4);
+}
+
+
+/* Araç Kartları Genel Yapısı */
+.car-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(211, 47, 47, 0.15);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 207, 64, 0.7);
+}
+
+/* Fotoğrafları Tam Ortala ve Kart Alanına Kusursuzca Yay (object-fit) */
+.car-card img {
+    width: 100%;
+    height: 220px;
+    /* Kartların üstündeki resimlerin yüksekliğini sabitledik */
+    object-fit: cover;
+    /* Fotoğrafı kırpmadan, boşluk bırakmadan alana tam yayar */
+    object-position: center;
+    /* Fotoğrafın tam merkezini odaklar ve ortalar */
+    background-color: #000;
+    /* Eğer arkada boşluk kalırsa siyahla kapatır */
+}
+
+.car-price {
+    color: var(--brand-gold);
+    font-size: 1.35rem;
+    font-weight: bold;
+}
+
+.car-badge {
+    background-color: var(--brand-red);
+    color: white;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* Video Arka Plan Alanı */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Videoyu Tam Ortala ve Arka Plana Yay */
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Yazıların Okunması İçin Karanlık Katman */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(15, 15, 18, 0.4), rgba(15, 15, 18, 0.95));
+    z-index: 2;
+}
+
+/* En Üstteki Yazı İçeriği */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    width: 100%;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+}
